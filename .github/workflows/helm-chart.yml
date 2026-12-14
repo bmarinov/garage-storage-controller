@@ -21,7 +21,7 @@ jobs:
       packages: write
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Chart and app version
         id: version
@@ -43,7 +43,7 @@ jobs:
             oci://${{ env.REGISTRY }}/${{ github.repository_owner }}/charts
 
       - name: Attach to app release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.version.outputs.APP_VERSION }}
           files: ${{ env.CHART_NAME }}-${{ steps.version.outputs.VERSION }}.tgz
